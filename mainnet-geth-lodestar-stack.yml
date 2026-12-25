@@ -16,8 +16,8 @@ services:
       options:
         max-size: '10m'
         max-file: '3'
-    # https://hub.docker.com/layers/ethereum/client-go/tags
-    image: 'ethereum/client-go:v1.17.5@sha256:11d2973d3edda84dabdfff3ba434a1f3f3d0993274cbafabeca7ecfaaaf59906'
+    # https://hub.docker.com/r/ethereum/client-go/tags
+    image: 'ethereum/client-go:v1.17.12@sha256:0574f31f1fa9b8327b59eea5ec347c4d3e9ea9ec63e958c8ed0c7a2c9d0a31e2'
     command:
       - '--mainnet'
       - '--datadir=/data'
@@ -69,7 +69,7 @@ services:
         max-size: '10m'
         max-file: '3'
     # https://hub.docker.com/r/chainsafe/lodestar/tags
-    image: 'chainsafe/lodestar:v1.45.0-amd64@sha256:826479a937aadbb9675f21ef3be60ed761c9fcbaba2d5c6a8334c876f67d6d36'
+    image: 'chainsafe/lodestar:v2.1.0-amd64@sha256:a9a4f1a06becc17a8165591fb63e53161113ff462c3633bc35d9cab8e8e512a4'
     command:
       - 'beacon'
       - '--dataDir=/data'
@@ -95,6 +95,10 @@ services:
         mode: 'host'
       - target: 9000
         published: 9000
+        protocol: 'udp'
+        mode: 'host'
+      - target: 9001
+        published: 9001
         protocol: 'udp'
         mode: 'host'
     secrets:
