@@ -97,6 +97,10 @@ services:
         published: 9000
         protocol: 'udp'
         mode: 'host'
+      - target: 9001
+        published: 9001
+        protocol: 'udp'
+        mode: 'host'
     secrets:
       - source: 'jwt-secret.hex'
         target: '/run/secrets/jwt.hex'
